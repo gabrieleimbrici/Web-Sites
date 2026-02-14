@@ -1,0 +1,311 @@
+/* =========================================
+   1. IMPOSTAZIONI GENERALI (BASE)
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #ffe6e9; /* Rosa base */
+    color: #444;
+    overflow-x: hidden; /* Evita scroll orizzontale */
+}
+
+/* Classe di utilità per nascondere le schermate */
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   2. SCENA 1: LA TIMELINE (RICORDI)
+   ========================================= */
+#schermata-ricordi {
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+/* Header della prima pagina */
+#linea-ricordi header h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #d63384;
+    text-align: center;
+    font-size: 3.5rem;
+    margin-top: 30px;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 50px; /* Spazio tra le polaroid */
+}
+
+/* --- Stile Polaroid --- */
+.polaroid {
+    background: white;
+    padding: 15px 15px 50px 15px; /* Spazio bianco sotto per la scritta */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    width: 280px; 
+    transform: rotate(-2deg);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Alterniamo la rotazione per effetto realistico */
+.polaroid:nth-child(even) { transform: rotate(3deg); }
+
+/* Effetto quando passi sopra col mouse/dito */
+.polaroid:hover { 
+    transform: scale(1.05) rotate(0deg); 
+    z-index: 10; 
+}
+
+/* Gestione Immagini per non deformarle */
+.polaroid img {
+    width: 100%;
+    height: 300px; /* Altezza fissa: le rende tutte uguali */
+    object-fit: cover; /* Taglia l'eccedenza senza schiacciare */
+    border: 1px solid #eee;
+}
+
+.caption {
+    font-family: 'Indie Flower', cursive; 
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1.2rem;
+}
+
+.date {
+    display: block;
+    font-size: 0.9rem;
+    color: #d63384;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.pin {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+}
+
+/* --- Bottone "Continua" --- */
+.button-container {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.btn-next {
+    background: #d63384;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.2s;
+}
+
+.btn-next:active {
+    transform: scale(0.95);
+}
+
+/* =========================================
+   3. SCENA 2: LA SORPRESA (BUSTA)
+   ========================================= */
+#schermata-sorpresa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center;     /* Centra orizzontalmente */
+    height: 100vh;
+    background: linear-gradient(135deg, #ffccd5, #ffe6f0);
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- IL TITOLO FISSO IN ALTO --- */
+#schermata-sorpresa header {
+    position: absolute; /* Lo sgancia dal flusso centrale */
+    top: 40px;          /* Lo fissa a 40px dall'alto */
+    left: 0;
+    width: 100%;
+    z-index: 20;        /* Sta sopra ai cuoricini */
+    pointer-events: none; /* Lascia passare i click se serve */
+}
+
+.auguri-title {
+    font-family: 'Dancing Script', cursive;
+    color: #d63384;
+    text-align: center;
+    font-size: 3rem;
+    margin: 0;
+    line-height: 1.2;
+    animation: fadeIn 2s;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+/* --- LA BUSTA (MAIL WRAPPER) --- */
+.mail-wrapper {
+    position: relative;
+    width: 220px;
+    height: 160px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    
+    /* Z-INDEX 50: Sta sopra la lettera (che è a 1) */
+    z-index: 50; 
+    transition: all 0.8s ease; 
+    
+    /* Animazione movimento */
+    animation: tiltBounce 2s infinite ease-in-out;
+}
+
+/* Grafica triangolo rosso della busta */
+.mail-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 210px;
+    height: 80px;
+    background: #e74c3c;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+.heart-icon {
+    font-size: 50px;
+    z-index: 55; /* Sopra al triangolo rosso */
+}
+
+/* --- STATO BUSTA APERTA (Quando clicchi) --- */
+/* Questa classe viene aggiunta dal Javascript */
+.mail-wrapper.busta-aperta {
+    opacity: 0.1;          /* Diventa quasi invisibile */
+    transform: scale(0.8); /* Si rimpicciolisce */
+    z-index: 0;            /* VA SOTTO A TUTTO */
+    pointer-events: none;  /* Non si può più cliccare */
+    animation: none;       /* Smette di ballare */
+}
+
+/* Hover sulla busta (funziona solo se non è ancora aperta) */
+.mail-wrapper:not(.busta-aperta):hover {
+    animation: none;
+    transform: scale(1.05);
+}
+
+/* --- LA LETTERA --- */
+.letter {
+    position: absolute;
+    padding: 30px 20px;
+    width: 280px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    /* Z-INDEX 1: Inizia sotto la busta */
+    z-index: 1; 
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.8s ease-in-out;
+}
+
+/* --- STATO LETTERA VISIBILE --- */
+.letter.show {
+    opacity: 1;
+    z-index: 100; /* VA SOPRA A TUTTO */
+    transform: scale(1) translateY(0);
+}
+
+.letter h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #e74c3c;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.letter p {
+    font-family: 'Montserrat', sans-serif; /* O Indie Flower se preferisci */
+    font-size: 16px;
+    color: #444;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.letter .small-hearts {
+    margin-top: 15px;
+    font-size: 24px;
+}
+
+/* --- PIOGGIA DI CUORI --- */
+.heart-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10; /* Tra la busta sbiadita e la lettera */
+}
+
+.heart-rain span {
+    position: absolute;
+    bottom: 100%; /* Parte da sopra lo schermo */
+    font-size: 24px;
+    opacity: 0.9;
+    animation: fall linear infinite;
+}
+
+/* --- ANIMAZIONI --- */
+@keyframes tiltBounce {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-back {
+    position: absolute;
+    bottom: 30px;       
+    background: white;
+    color: #d63384;
+    border: 2px solid #d63384;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 200;       
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-back:hover {
+    transform: scale(1.05);
+    background: #ffe6e9;
+}
